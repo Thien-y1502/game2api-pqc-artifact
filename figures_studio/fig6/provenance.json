@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:26:19.829771+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "066d75eb9a490d87787c543caa999b32cb3f9cb6e6375370f216de2d7cc292f7"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "8ef5cfc3f8d4a317fd4c87ff295b3efe1abf5a647dc67212a51910464a346f43"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "5735d6f8c7fcee4422ed94929e8a3cdcd4f64f81eeac46eebffccdcaaeee8593"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "real_provider_smoke.csv",
+      "sha256": "ad5e89701af394e05a45b03e5c7aabbfd525429f77a36eaf81bcb69bfe755ca3"
+    }
+  ],
+  "notes": "Real-provider bounded lifecycle round counts and 17/17 hash-bound contract integrity checks."
+}

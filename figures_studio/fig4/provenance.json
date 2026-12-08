@@ -1,0 +1,32 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:26:18.214945+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "2dd207f8f02df544cd5e1c6454c6bade23205792babe4cbac7811876e8bfbd5e"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "1d740c0a18bf846bac79aee7bbe5e27315ae5892e8806c4c38a0837e0d56c488"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "347981558648a3d64322c4ed06b40e1762aeb30fcdbfffc553d0f5e852d85a38"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "scripted_baselines.csv",
+      "sha256": "6c4577e140bdef87929d89e382b3bd9ad97ba022c8650c66c4884bcc2cb1cc0a"
+    },
+    {
+      "path": "scripted_ablations.csv",
+      "sha256": "658247d92376518e201740607e13e6d2c8409ea32848e42cf1e85f5875a9bb49"
+    }
+  ],
+  "notes": "Consolidated scripted comparator coverage, ablation envelopes, and mean witness trace length."
+}

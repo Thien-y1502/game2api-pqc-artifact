@@ -1,0 +1,51 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.6}{11.2}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.2}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.2pt, rounded corners=3pt},
+  nodebox/.style={
+    draw=#1, fill=#1Bg, line width=1.1pt, rounded corners=3.5pt,
+    inner sep=6pt, align=center, text width=3.20cm, minimum height=1.15cm
+  },
+  lbl/.style={
+    font=\rmfamily\fontsize{9.2}{10.8}\selectfont\bfseries, fill=white, inner sep=2pt
+  }
+]
+
+\node[nodebox=oiBlue]   (ag) at (0, 0)     {\btitle{Abstract Prefix}\\$\tau_g$ in state $q$};
+\node[nodebox=oiOrange] (cg) at (6.8, 0)   {\btitle{Compiled Sequence}\\$C_{\mathcal{A}}(\tau_g)$ in state $s$};
+\node[nodebox=oiGreen]  (ar) at (0, -3.5)  {\btitle{Next Abstract Trace}\\$\tau'_g = \tau_g \cdot (a, o)$};
+\node[nodebox=oiSlate]  (cr) at (6.8, -3.5){\btitle{Concrete Trace}\\$\tau'_c$ in state $s'$};
+
+\draw[oarr, oiBlue] (ag.east) -- node[above=3pt, lbl, text=oiBlue] {compile $C_{\mathcal{A}}(q,s,a)$} (cg.west);
+\draw[oarr, oiOrange] (cg.south) -- node[right=4pt, lbl, text=oiOrange, align=left] {execute $\Delta$\\\& sanitize} (cr.north);
+\draw[oarr, oiGreen] (cr.west) -- node[below=3pt, lbl, text=oiGreen] {reify $\alpha_{\mathcal{A}}(\tau'_c) \neq \bot$} (ar.east);
+\draw[oarr, oiBlue] (ag.south) -- node[left=4pt, lbl, text=oiBlue, align=right] {game step\\$\delta(q,a,o)$} (ar.north);
+
+\node[draw=oiSlate, dashed, fill=oiSlateBg!60!white, rounded corners=3pt,
+      inner sep=5pt, align=center, font=\rmfamily\fontsize{9.0}{10.5}\selectfont]
+  at (3.4, -1.75) {Commutation requires $\mathcal{R}(q,s)$ and\\local step + reset obligations;\\hashes alone do not verify $\mathcal{R}$};
+
+\end{tikzpicture}
+\end{document}

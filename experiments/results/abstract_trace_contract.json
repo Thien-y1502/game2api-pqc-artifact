@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "P02-GAME2API-TRACE-MLKEM768-2026-10-30",
+  "scope": "bounded owned-test-provider lifecycle smoke",
+  "primary_trace": {
+    "primitive": "ML-KEM-768",
+    "steps": [
+      {"id": "s01", "action": "generate", "observable": "keypair_created"},
+      {"id": "s02", "action": "export_public", "observable": "public_key_serialized"},
+      {"id": "s03", "action": "export_secret", "observable": "secret_key_serialized_in_memory"},
+      {"id": "s04", "action": "reset_lifecycle", "observable": "provider_state_reset"},
+      {"id": "s05", "action": "import_keys", "observable": "keys_reconstructed"},
+      {"id": "s06", "action": "encapsulate", "observable": "ciphertext_and_sender_secret_created"},
+      {"id": "s07", "action": "decapsulate", "observable": "receiver_secret_matches"}
+    ]
+  },
+  "secondary_trace": {
+    "primitive": "ML-DSA-65",
+    "steps": [
+      {"id": "d01", "action": "generate", "observable": "signing_keypair_created"},
+      {"id": "d02", "action": "export_secret", "observable": "signing_secret_serialized_in_memory"},
+      {"id": "d03", "action": "reset_lifecycle", "observable": "signing_state_reset"},
+      {"id": "d04", "action": "sign", "observable": "signature_created"},
+      {"id": "d05", "action": "verify", "observable": "signature_accepted"}
+    ]
+  },
+  "safety": {
+    "synthetic_inputs_only": true,
+    "secret_material_logged": false,
+    "network_target": "none",
+    "bounded_rounds_required": true
+  }
+}

@@ -1,0 +1,95 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.5}{11.0}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.0}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  stepbox/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.2pt,
+    inner sep=5pt, align=center, text width=2.25cm, minimum height=1.22cm
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{9.8}{11.4}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!38!white, line width=1.1pt, dashed, rounded corners=4.5pt,
+    inner sep=8pt
+  }
+]
+
+% TOP ROW: 7-STEP ML-KEM-768 LIFECYCLE CONTRACT
+\node[stepbox=oiBlue] (k1) at (0, 0)     {\btitle{s01: KeyGen}\\ML-KEM-768 $(pk,sk)$};
+\node[stepbox=oiBlue,   right=0.45cm of k1] (k2) {\btitle{s02: Export $pk$}\\Canonical bytes};
+\node[stepbox=oiBlue,   right=0.45cm of k2] (k3) {\btitle{s03: Export $sk$}\\In-memory only};
+\node[stepbox=oiOrange, right=0.45cm of k3] (k4) {\btitle{s04: Reset}\\Clear state epoch};
+\node[stepbox=oiBlue,   right=0.45cm of k4] (k5) {\btitle{s05: Import}\\Reconstruct handles};
+\node[stepbox=oiGreen,  right=0.45cm of k5] (k6) {\btitle{s06: Encaps}\\Emit $(ct, K_1)$};
+\node[stepbox=oiGreen,  right=0.45cm of k6] (k7) {\btitle{s07: Decaps}\\Verify $K_2 = K_1$};
+
+\draw[oarr, oiBlue]   (k1.east) -- (k2.west);
+\draw[oarr, oiBlue]   (k2.east) -- (k3.west);
+\draw[oarr, oiOrange] (k3.east) -- (k4.west);
+\draw[oarr, oiOrange] (k4.east) -- (k5.west);
+\draw[oarr, oiGreen]  (k5.east) -- (k6.west);
+\draw[oarr, oiGreen]  (k6.east) -- (k7.west);
+
+\node[hdr, text=oiBlue] (T1) at ($(k1.north west) + (0, 0.36cm)$)
+  {Primary Contract: 7-Step ML-KEM-768 Lifecycle (RustCrypto 32 rds; liboqs 8 rds; OpenSSL 3.5.9 8 rds)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(T1)(k1)(k2)(k3)(k4)(k5)(k6)(k7)] (F1) {};
+\end{scope}
+
+% BOTTOM ROW: 5-STEP ML-DSA-65 SECONDARY CONTRACT + SANITIZER INVARIANT
+\coordinate (B2y) at ($(F1.south) + (0, -1.90cm)$);
+
+\node[stepbox=oiPurple] (d1) at (k1.center |- B2y) {\btitle{d01: KeyGen}\\ML-DSA-65 $(vk,sk)$};
+\node[stepbox=oiPurple] (d2) at (k2.center |- B2y) {\btitle{d02: Export $sk$}\\In-memory only};
+\node[stepbox=oiOrange] (d3) at (k3.center |- B2y) {\btitle{d03: Reset}\\Clear sign epoch};
+\node[stepbox=oiGreen]  (d4) at (k4.center |- B2y) {\btitle{d04: Sign}\\Emit $\sigma(sk, m)$};
+\node[stepbox=oiGreen]  (d5) at (k5.center |- B2y) {\btitle{d05: Verify}\\Verify $(vk, m, \sigma)$};
+
+\coordinate (midk67) at ($(k6.center)!0.5!(k7.center)$);
+\node[draw=oiSlate, fill=oiSlateBg, line width=1.05pt, rounded corners=3.2pt,
+      inner sep=5pt, align=left, text width=5.15cm, minimum height=1.22cm]
+  (inv) at (midk67 |- B2y) {
+  \btitle{Hash-Bound Contract Boundary}\\
+  Contract ID: \texttt{P02-...-2026-10-30} (\texttt{68b6b56a})\\
+  Secret bytes suppressed; $17/17$ checks verified
+};
+
+\draw[oarr, oiPurple] (d1.east) -- (d2.west);
+\draw[oarr, oiOrange] (d2.east) -- (d3.west);
+\draw[oarr, oiOrange] (d3.east) -- (d4.west);
+\draw[oarr, oiGreen]  (d4.east) -- (d5.west);
+\draw[oarr, oiSlate, dashed] (d5.east) -- (inv.west);
+
+\node[hdr, text=oiPurple] (T2) at ($(d1.north west) + (0, 0.36cm)$)
+  {Secondary Contract: 5-Step ML-DSA-65 Lifecycle (liboqs 8 rds; OpenSSL 3.5.9 8 rds)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiPurple, fit=(T2)(d1)(d2)(d3)(d4)(d5)(inv)] (F2) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

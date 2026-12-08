@@ -1,0 +1,10 @@
+label,accepted_cases,root_names,mean_steps,intended_removal
+Full,28,7,4.857,Complete programmed policy
+A1,20,5,5.000,Coupled execution
+A2,16,4,4.750,Lifecycle state
+A3,16,4,5.250,Game guidance
+A4,16,4,4.750,Typed rules
+A5,16,4,5.250,Semantic oracle
+A6,0,0,0.000,Confirmation gate
+A7,24,6,4.833,Dual reduction
+A8,28,7,9.714,Reduction step

@@ -1,0 +1,130 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.6}{11.2}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.2}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.0}{11.8}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!40!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=9pt
+  },
+  pill/.style={
+    font=\rmfamily\fontsize{8.8}{10.4}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=2pt, align=center
+  }
+]
+
+% LAYER 1 (TOP): COMPILATION & CONCRETE PROVIDER EXECUTION
+\node[box=oiBlue, text width=3.65cm, minimum height=1.55cm] (game) at (0, 0) {
+  \btitle{Typed Bounded Game}\\[3pt]
+  $\mathcal{G} = (\Sigma, Q, q_0, \delta, \mathcal{C}, \mathcal{O}, W, B)$\\
+  Epoch \& coupling rules
+};
+
+\node[box=oiGold, text width=3.60cm, minimum height=1.55cm, right=0.72cm of game] (comp) {
+  \btitle{Action Compilation}\\[3pt]
+  $C_{\mathcal{A}} : Q \times S \times \Sigma \rightharpoonup \Pi^*$\\
+  Abstains on unmapped ops
+};
+
+\node[box=oiOrange, text width=3.65cm, minimum height=1.55cm, right=0.72cm of comp] (api) {
+  \btitle{Provider Adapter API}\\[3pt]
+  Stateful ops $\Delta$, resets $\rho$\\
+  In-memory keys, tape $r$
+};
+
+\node[box=oiSlate, text width=3.75cm, minimum height=1.55cm, right=0.72cm of api] (obs) {
+  \btitle{Sanitized Concrete Trace}\\[3pt]
+  $\tau_c$ (no secret key bytes)\\
+  $\mathcal{O}_{\mathrm{succ}} \uplus \mathcal{O}_{\mathrm{rej}} \uplus \mathcal{O}_{\mathrm{err}} \uplus \mathcal{O}_{\mathrm{to}}$
+};
+
+\draw[oarr, oiBlue]   (game.east) -- (comp.west);
+\draw[oarr, oiGold]   (comp.east) -- (api.west);
+\draw[oarr, oiOrange] (api.east)  -- (obs.west);
+
+\node[hdr, text=oiBlue] (L1title) at ($(game.north west) + (0, 0.42cm)$)
+  {Layer 1: Typed Game Compilation and Sanitized Provider Execution};
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(L1title)(game)(comp)(api)(obs)] (L1box) {};
+\end{scope}
+
+% LAYER 2 (BOTTOM): OBSERVATION REIFICATION, REPLAY & WITNESS REDUCTION
+\coordinate (L2y) at ($(L1box.south) + (0, -2.55cm)$);
+
+\node[box=oiGreen, text width=3.65cm, minimum height=1.55cm] (red) at (game.center |- L2y) {
+  \btitle{Witness Reduction}\\[3pt]
+  Minimizes $L(\tilde{\tau}_c)$ s.t.\ $\mathrm{Acc}=1$\\
+  Preserves $\alpha_{\mathcal{A}}(\tilde{\tau}_c)=\tilde{\tau}_g$
+};
+
+\node[box=oiGreen, text width=3.60cm, minimum height=1.55cm] (replay) at (comp.center |- L2y) {
+  \btitle{Clean-State Replay}\\[3pt]
+  Fresh provider \& tape\\
+  Verifies $\tau'_c$ status parity
+};
+
+\node[box=oiBlue, text width=3.65cm, minimum height=1.55cm] (wit) at (api.center |- L2y) {
+  \btitle{Paired Witness $(\tau_g, \tau_c)$}\\[3pt]
+  Source pin, coupling $\mathcal{C}$,\\
+  SHA-256 contract digest
+};
+
+\node[box=oiGold, text width=3.75cm, minimum height=1.55cm] (reify) at (obs.center |- L2y) {
+  \btitle{Observation Reification}\\[3pt]
+  $\alpha_{\mathcal{A}} : \mathcal{T}_c \to \mathcal{T}_g \cup \{\bot\}$\\
+  Rejects unmapped paths
+};
+
+\draw[oarr, oiGold]  (reify.west) -- (wit.east);
+\draw[oarr, oiBlue]  (wit.west)   -- (replay.east);
+\draw[oarr, oiGreen] (replay.west)-- (red.east);
+
+\node[hdr, text=oiGreen] (L2title) at ($(red.north west) + (0, 0.42cm)$)
+  {Layer 2: Observation Reification, Clean-State Confirmation, and Semantic Reduction};
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(L2title)(red)(replay)(wit)(reify)] (L2box) {};
+\end{scope}
+
+% Clean orthogonal vertical link on the right connecting Layer 1 -> Layer 2
+\coordinate (midY) at ($(L1box.south)!0.50!(L2box.north)$);
+\coordinate (dashEnd) at ($(obs.west |- midY) + (-0.25cm, 0)$);
+\draw[oiSlate, dashed, line width=1.05pt]
+  ($(L1box.west |- midY)$) -- (dashEnd);
+\node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt]
+  at ($(L1box.west |- midY)!0.50!(dashEnd)$)
+  {Local Adapter Obligation Boundary: $\mathcal{R}(q,s) \land \alpha_{\mathcal{A}}(\tau_c) \neq \bot \land \mathrm{typed}(\tau_g)$};
+
+\draw[oarr, oiSlate] (obs.south) -- (reify.north);
+
+\end{tikzpicture}
+\end{document}

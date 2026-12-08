@@ -1,0 +1,10 @@
+method,accepted_cases,root_names,mean_steps,negatives_accepted,reset_secret,import_format,rollback,implicit_reject,signature_context,randomness_coupling,trace_mismatch
+Proposed,28,7,4.857,0,1,1,1,1,1,1,1
+B0,4,1,4.000,0,0,0,0,1,0,0,0
+B1,8,2,4.500,0,0,0,0,1,1,0,0
+B2,8,2,4.000,0,0,0,0,1,0,1,0
+B3,8,2,5.000,0,0,1,0,1,0,0,0
+B4,16,4,5.250,0,1,1,1,0,1,0,0
+B5,8,2,4.500,0,1,0,0,0,0,1,0
+B6,20,6,4.800,0,1,1,1,1,0,1,1
+B7,8,2,4.000,0,0,0,0,1,0,1,0

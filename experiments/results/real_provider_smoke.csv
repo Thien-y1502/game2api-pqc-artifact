@@ -1,0 +1,4 @@
+provider,provider_label,kem_rounds,dsa_rounds,kem_matches,dsa_matches,kem_elapsed_ms,dsa_elapsed_ms,contract_sha256,checks_verified
+rustcrypto-ml-kem,RustCrypto ml-kem,32,0,32,0,7.684,,68b6b56ae5eb9add3ee90b9368362af60c4e0a9101b6e6c646fcb0b1a7ee3cba,5
+liboqs,liboqs (5a1a854b),8,8,8,8,,,68b6b56ae5eb9add3ee90b9368362af60c4e0a9101b6e6c646fcb0b1a7ee3cba,6
+openssl-native,OpenSSL 3.5.9,8,8,8,8,98,100,68b6b56ae5eb9add3ee90b9368362af60c4e0a9101b6e6c646fcb0b1a7ee3cba,6

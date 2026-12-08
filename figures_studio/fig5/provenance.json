@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:25:26.617870+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "3107b3a9b0b5fe5a16ba4f5291cf3078f5bb8e6b7d366fc922e97d4f8a5ee45c"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "0f985a27db246b02d52f898cacc5d5eca119cac3f5af7f24ebf92872b89aef4b"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "55f70bc5b47fe329ce8de6d91e2d703c5c0909714c8748be318a86ce18ca9078"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "scripted_baselines.csv",
+      "sha256": "6c4577e140bdef87929d89e382b3bd9ad97ba022c8650c66c4884bcc2cb1cc0a"
+    }
+  ],
+  "notes": "Root-cause category support mask across programmed comparator labels."
+}
