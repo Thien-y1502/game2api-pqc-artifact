@@ -33,10 +33,10 @@ x0 = np.arange(len(b_labels))
 bars0 = ax.bar(x0, b_vals, width=0.66, color=b_colors, edgecolor="#2C3E50", linewidth=0.75, zorder=3)
 for rect, val in zip(bars0, b_vals):
     ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.7, str(val),
-            ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#1A1A1A")
+            ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#1A1A1A")
 ax.axhline(28, color=OI["blue"], linestyle="--", linewidth=1.0, zorder=2)
 ax.set_xticks(x0)
-ax.set_xticklabels(b_labels, rotation=40, ha="right", fontsize=8.4)
+ax.set_xticklabels(b_labels, rotation=40, ha="right", fontsize=8.6)
 ax.set_ylim(0, 33.5)
 ax.set_ylabel("Accepted Cases (of 28)", fontsize=9.2)
 ax.set_title("(a) Baseline Rule Coverage", fontsize=9.6, fontweight="bold", pad=7)
@@ -55,10 +55,10 @@ x1 = np.arange(len(a_labels))
 bars1 = ax.bar(x1, a_vals, width=0.66, color=a_colors, edgecolor="#2C3E50", linewidth=0.75, zorder=3)
 for rect, val in zip(bars1, a_vals):
     ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.7, str(val),
-            ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#1A1A1A")
+            ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#1A1A1A")
 ax.axhline(28, color=OI["blue"], linestyle="--", linewidth=1.0, zorder=2)
 ax.set_xticks(x1)
-ax.set_xticklabels(a_labels, rotation=40, ha="right", fontsize=8.4)
+ax.set_xticklabels(a_labels, rotation=40, ha="right", fontsize=8.6)
 ax.set_ylim(0, 33.5)
 ax.set_ylabel("Accepted Cases (of 28)", fontsize=9.2)
 ax.set_title("(b) Ablation Rule Envelopes", fontsize=9.6, fontweight="bold", pad=7)
@@ -72,7 +72,7 @@ ortho_callout(
     xytext=(3.2, 24.0),
     color=OI["vermilion"],
     mode="hv",
-    fontsize=8.0,
+    fontsize=8.6,
 )
 
 # Panel (c): Mean witness length (steps)
@@ -85,10 +85,10 @@ w_colors = [OI["blue"]] + [
 bars2 = ax.bar(x1, w_vals, width=0.66, color=w_colors, edgecolor="#2C3E50", linewidth=0.75, zorder=3)
 for rect, val in zip(bars2, w_vals):
     ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.25, f"{val:.1f}" if val > 0 else "0",
-            ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#1A1A1A")
+            ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#1A1A1A")
 ax.axhline(4.857, color=OI["blue"], linestyle="--", linewidth=1.0, zorder=2)
 ax.set_xticks(x1)
-ax.set_xticklabels(a_labels, rotation=40, ha="right", fontsize=8.4)
+ax.set_xticklabels(a_labels, rotation=40, ha="right", fontsize=8.6)
 ax.set_ylim(0, 11.8)
 ax.set_ylabel("Mean Trace Length (Steps)", fontsize=9.2)
 ax.set_title("(c) Scripted Witness Length", fontsize=9.6, fontweight="bold", pad=7)
@@ -102,7 +102,7 @@ ortho_callout(
     xytext=(3.9, 9.75),
     color=OI["orange"],
     mode="vh",
-    fontsize=8.2,
+    fontsize=8.6,
 )
 
 legend_handles = [

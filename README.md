@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible correspondence core, hash-bound trace contracts, and provider validation summaries for ML-KEM and ML-DSA
+Reproducible correspondence core, blind stateful evaluation, and provider validation summaries for ML-KEM and ML-DSA
 
 ## Repository Structure
 

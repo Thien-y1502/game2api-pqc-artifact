@@ -1,0 +1,8 @@
+fault,original_steps,greedy_reduced_steps,greedy_queries,ddmin_reduced_steps,ddmin_queries
+reset_secret,11,2,11,2,15
+import_format,11,1,11,1,6
+rollback,11,2,11,2,8
+implicit_reject,11,1,11,1,6
+signature_context,11,1,11,1,7
+randomness_coupling,11,2,11,2,22
+trace_mismatch,11,1,11,1,4

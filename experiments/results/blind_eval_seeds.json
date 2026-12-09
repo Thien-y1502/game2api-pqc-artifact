@@ -1,0 +1,175 @@
+{
+  "canonical_probe_steps": 11,
+  "fault_detection_matrix": {
+    "BlindGame2API": {
+      "implicit_reject": 20,
+      "import_format": 20,
+      "randomness_coupling": 20,
+      "reset_secret": 20,
+      "rollback": 20,
+      "signature_context": 20,
+      "trace_mismatch": 20
+    },
+    "CrashOnlyFuzz": {
+      "implicit_reject": 0,
+      "import_format": 0,
+      "randomness_coupling": 0,
+      "reset_secret": 0,
+      "rollback": 0,
+      "signature_context": 0,
+      "trace_mismatch": 0
+    },
+    "NoResetOracle": {
+      "implicit_reject": 20,
+      "import_format": 20,
+      "randomness_coupling": 20,
+      "reset_secret": 0,
+      "rollback": 0,
+      "signature_context": 20,
+      "trace_mismatch": 20
+    },
+    "StatelessAPI": {
+      "implicit_reject": 0,
+      "import_format": 20,
+      "randomness_coupling": 0,
+      "reset_secret": 0,
+      "rollback": 0,
+      "signature_context": 20,
+      "trace_mismatch": 20
+    }
+  },
+  "reducer_per_fault_seed2026": [
+    {
+      "ddmin_queries": 15,
+      "ddmin_reduced_steps": 2,
+      "fault": "reset_secret",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 2,
+      "original_steps": 11
+    },
+    {
+      "ddmin_queries": 6,
+      "ddmin_reduced_steps": 1,
+      "fault": "import_format",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 1,
+      "original_steps": 11
+    },
+    {
+      "ddmin_queries": 8,
+      "ddmin_reduced_steps": 2,
+      "fault": "rollback",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 2,
+      "original_steps": 11
+    },
+    {
+      "ddmin_queries": 6,
+      "ddmin_reduced_steps": 1,
+      "fault": "implicit_reject",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 1,
+      "original_steps": 11
+    },
+    {
+      "ddmin_queries": 7,
+      "ddmin_reduced_steps": 1,
+      "fault": "signature_context",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 1,
+      "original_steps": 11
+    },
+    {
+      "ddmin_queries": 22,
+      "ddmin_reduced_steps": 2,
+      "fault": "randomness_coupling",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 2,
+      "original_steps": 11
+    },
+    {
+      "ddmin_queries": 4,
+      "ddmin_reduced_steps": 1,
+      "fault": "trace_mismatch",
+      "greedy_queries": 11,
+      "greedy_reduced_steps": 1,
+      "original_steps": 11
+    }
+  ],
+  "reducer_summary": {
+    "DeltaDebug_ddmin": {
+      "compression_ratio_pct": 87.01,
+      "max_reduced_steps": 2,
+      "mean_oracle_queries": 9.7143,
+      "mean_reduced_steps": 1.4286,
+      "min_reduced_steps": 1
+    },
+    "GreedyBackward": {
+      "compression_ratio_pct": 87.01,
+      "max_reduced_steps": 2,
+      "mean_oracle_queries": 11,
+      "mean_reduced_steps": 1.4286,
+      "min_reduced_steps": 1
+    },
+    "IdentityStub": {
+      "compression_ratio_pct": 0.0,
+      "max_reduced_steps": 11,
+      "mean_oracle_queries": 0,
+      "mean_reduced_steps": 11,
+      "min_reduced_steps": 11
+    }
+  },
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "summary": [
+    {
+      "blind_fault_instances": 140,
+      "clean_instances": 70,
+      "detected_instances": 140,
+      "false_positive_pct": 0.0,
+      "fault_classes_detected": 7,
+      "method": "BlindGame2API",
+      "recall_ci95_high_pct": 100.0,
+      "recall_ci95_low_pct": 100.0,
+      "recall_pct": 100.0
+    },
+    {
+      "blind_fault_instances": 140,
+      "clean_instances": 70,
+      "detected_instances": 100,
+      "false_positive_pct": 0.0,
+      "fault_classes_detected": 5,
+      "method": "NoResetOracle",
+      "recall_ci95_high_pct": 71.43,
+      "recall_ci95_low_pct": 71.43,
+      "recall_pct": 71.43
+    },
+    {
+      "blind_fault_instances": 140,
+      "clean_instances": 70,
+      "detected_instances": 60,
+      "false_positive_pct": 0.0,
+      "fault_classes_detected": 3,
+      "method": "StatelessAPI",
+      "recall_ci95_high_pct": 42.86,
+      "recall_ci95_low_pct": 42.86,
+      "recall_pct": 42.86
+    },
+    {
+      "blind_fault_instances": 140,
+      "clean_instances": 70,
+      "detected_instances": 0,
+      "false_positive_pct": 0.0,
+      "fault_classes_detected": 0,
+      "method": "CrashOnlyFuzz",
+      "recall_ci95_high_pct": 0.0,
+      "recall_ci95_low_pct": 0.0,
+      "recall_pct": 0.0
+    }
+  ]
+}

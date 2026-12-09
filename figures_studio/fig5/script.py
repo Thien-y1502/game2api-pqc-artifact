@@ -79,7 +79,7 @@ fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.48, 0.9
 fig.text(
     0.48, 0.02,
     "Software-contract category mask across 7 fault classes (4 copies each = 28 positive fixtures); B6 applies an additional hash-gated branch (20/24).",
-    ha="center", va="bottom", fontsize=8.2, color="#4A4A4A",
+    ha="center", va="bottom", fontsize=8.6, color="#4A4A4A",
 )
 
 out_dir = Path(__file__).resolve().parent

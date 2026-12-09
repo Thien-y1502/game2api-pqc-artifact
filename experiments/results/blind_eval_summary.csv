@@ -1,0 +1,5 @@
+method,blind_fault_instances,detected_instances,recall_pct,recall_ci95_low_pct,recall_ci95_high_pct,clean_instances,false_positive_pct,fault_classes_detected
+BlindGame2API,140,140,100.0,100.0,100.0,70,0.0,7
+NoResetOracle,140,100,71.43,71.43,71.43,70,0.0,5
+StatelessAPI,140,60,42.86,42.86,42.86,70,0.0,3
+CrashOnlyFuzz,140,0,0.0,0.0,0.0,70,0.0,0

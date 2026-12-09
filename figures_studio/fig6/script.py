@@ -35,7 +35,7 @@ for rect, val in zip(b1, kem_matches):
     ax0.text(rect.get_x() + rect.get_width() / 2.0, val + 0.8, f"{val}/{val}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#1A1A1A")
 for idx, (rect, val) in enumerate(zip(b2, dsa_matches)):
     txt = "KEM\nonly" if val == 0 else f"{val}/{val}"
-    ax0.text(rect.get_x() + rect.get_width() / 2.0, val + 0.8, txt, ha="center", va="bottom", fontsize=7.8 if val == 0 else 8.8, fontweight="bold" if val > 0 else "normal", color="#555555" if val == 0 else "#1A1A1A")
+    ax0.text(rect.get_x() + rect.get_width() / 2.0, val + 0.8, txt, ha="center", va="bottom", fontsize=8.6 if val == 0 else 8.8, fontweight="bold" if val > 0 else "normal", color="#555555" if val == 0 else "#1A1A1A")
 
 ax0.set_xticks(x)
 ax0.set_xticklabels(labels, fontsize=8.8)
@@ -52,7 +52,7 @@ ortho_callout(
     xytext=(0.75, 27.5),
     color=OI["blue"],
     mode="hv",
-    fontsize=8.3,
+    fontsize=8.6,
 )
 
 # Panel (b): Hash-bound validator checks per lineage (total 17/17)
@@ -75,7 +75,7 @@ ortho_callout(
     xytext=(0.95, 8.45),
     color=OI["slate"],
     mode="hv",
-    fontsize=7.9,
+    fontsize=8.6,
 )
 
 handles = [
@@ -83,7 +83,7 @@ handles = [
     Patch(facecolor=OI["green"], edgecolor="#2C3E50", linewidth=0.8, label="ML-DSA-65 verify rounds"),
     Patch(facecolor=OI["orange"], edgecolor="#2C3E50", linewidth=0.8, label="Hash-bound validator checks (68b6b56a)"),
 ]
-fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.52, 0.975), ncol=3, frameon=False, fontsize=8.5, columnspacing=1.1)
+fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.52, 0.975), ncol=3, frameon=False, fontsize=8.6, columnspacing=1.1)
 
 out_dir = Path(__file__).resolve().parent
 overleaf_pdf = PAPER_DIR / "overleaf_package" / "fig6.pdf"

@@ -1,0 +1,32 @@
+{
+  "stem": "fig7",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-09T01:55:18.226020+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig7.pdf",
+      "sha256": "1fdbd78cd34f93a381b55163e8532eac51272020a0060cc3f3201940fa1014e5"
+    },
+    "svg": {
+      "file": "fig7.svg",
+      "sha256": "21e9e05f2837057532fbd66cc9bda63e1ffd709e077470a1ef97b6b63e7e335f"
+    },
+    "png": {
+      "file": "fig7.png",
+      "sha256": "008aea347931451d018eae39f439021917210a815f4bdcae177b38f3d108286a"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "blind_eval_summary.csv",
+      "sha256": "02b27024a3117da234ac68933ecf748743df46231f97ae21d5805b0998b3c401"
+    },
+    {
+      "path": "blind_reducer_comparison.csv",
+      "sha256": "75298cbc51c8e0625d08afab228f579c7c2845c33b137cba65330d92816231eb"
+    }
+  ],
+  "notes": "Operational label-free blind evaluation across 140 fault and 70 clean instances plus measured greedy and ddmin witness reduction."
+}
