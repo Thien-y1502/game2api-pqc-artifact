@@ -2,27 +2,31 @@
   "stem": "fig5",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T18:34:27.173212+00:00",
+  "generated_utc": "2026-12-09T05:35:24.137806+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig5.pdf",
-      "sha256": "f21e0bad2c673a068905aabd89ffdf1183c3a54d6b8527c15fce32396da02fd0"
+      "sha256": "bf078a6011e1e55c8d6ce71112246e61d9d5d70bc40cd1b3a1d57929754f6e72"
     },
     "svg": {
       "file": "fig5.svg",
-      "sha256": "fa1076e2dbae7a4dcb3f057ed1409d222470db18f4da04741ae3e76f95b5f742"
+      "sha256": "d30c39ee1c4358794748fa39896830c6a4a7723f9a7f562794c05606a004867e"
     },
     "png": {
       "file": "fig5.png",
-      "sha256": "0ae8f3ceedc338001f3569cc82e26191a7889e1afbf21fdc019609722649bf41"
+      "sha256": "c47c1ed0ad8e012697032fe2b1577bf332e67b75f71777536483c914c884a9bd"
     }
   },
   "source_csvs": [
     {
       "path": "scripted_baselines.csv",
       "sha256": "6c4577e140bdef87929d89e382b3bd9ad97ba022c8650c66c4884bcc2cb1cc0a"
+    },
+    {
+      "path": "scripted_ablations.csv",
+      "sha256": "658247d92376518e201740607e13e6d2c8409ea32848e42cf1e85f5875a9bb49"
     }
   ],
-  "notes": "Root-cause category support mask across programmed comparator labels."
+  "notes": "Consolidated scripted comparator coverage, ablation envelopes, and mean witness trace length."
 }

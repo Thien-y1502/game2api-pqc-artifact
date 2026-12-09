@@ -3,112 +3,84 @@ import csv
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 PAPER_DIR = Path(__file__).resolve().parents[2]
 STUDIO_DIR = PAPER_DIR.parent / "_SHARED_Q1_STUDIO_V2"
 sys.path.insert(0, str(STUDIO_DIR))
 
-from q1_figure_kit import apply_style, style_axes, export_figure, ortho_callout, OI
+from q1_figure_kit import apply_style, style_axes, place_top_legend, add_clean_lateral_callout, export_figure, OI
 
-apply_style(preset="ieee_journal", base_font=9.5, title_font=10.0, tick_font=8.8, legend_font=8.8)
+apply_style(preset="ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=9.0)
 
-base_csv = PAPER_DIR / "experiments" / "results" / "scripted_baselines.csv"
-abl_csv = PAPER_DIR / "experiments" / "results" / "scripted_ablations.csv"
+csv_path = PAPER_DIR / "experiments" / "results" / "real_provider_smoke.csv"
+with csv_path.open("r", encoding="utf-8", newline="") as fh:
+    rows = list(csv.DictReader(fh))
 
-with base_csv.open("r", encoding="utf-8", newline="") as fh:
-    base_rows = list(csv.DictReader(fh))
-with abl_csv.open("r", encoding="utf-8", newline="") as fh:
-    abl_rows = list(csv.DictReader(fh))
+labels = ["RustCrypto\nML-KEM", "liboqs\n0.16", "OpenSSL\n3.5.9"]
+kem_matches = [int(r["kem_matches"]) for r in rows]
+dsa_matches = [int(r["dsa_matches"]) for r in rows]
+checks = [int(r["checks_verified"]) for r in rows]
 
-fig, axes = plt.subplots(1, 3, figsize=(7.65, 3.35))
-fig.subplots_adjust(left=0.072, right=0.988, top=0.83, bottom=0.22, wspace=0.33)
+fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(7.15, 3.15), gridspec_kw={"width_ratios": [1.50, 1.0]}, constrained_layout=True)
 
-# Panel (a): Baselines accepted count
-ax = axes[0]
-b_labels = [r["method"] for r in base_rows]
-b_vals = [int(r["accepted_cases"]) for r in base_rows]
-b_colors = [OI["blue"]] + [OI["sky"] if v == 20 else ("#9FB6C8" if v == 16 else "#C8D3DC") for v in b_vals[1:]]
-x0 = np.arange(len(b_labels))
-bars0 = ax.bar(x0, b_vals, width=0.66, color=b_colors, edgecolor="#2C3E50", linewidth=0.75, zorder=3)
-for rect, val in zip(bars0, b_vals):
-    ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.7, str(val),
-            ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#1A1A1A")
-ax.axhline(28, color=OI["blue"], linestyle="--", linewidth=1.0, zorder=2)
-ax.set_xticks(x0)
-ax.set_xticklabels(b_labels, rotation=40, ha="right", fontsize=8.6)
-ax.set_ylim(0, 33.5)
-ax.set_ylabel("Accepted Cases (of 28)", fontsize=9.2)
-ax.set_title("(a) Baseline Rule Coverage", fontsize=9.6, fontweight="bold", pad=7)
-style_axes(ax, grid="major")
-ax.xaxis.grid(False)
+x = np.arange(len(labels))
+w = 0.34
 
-# Panel (b): Ablations accepted count
-ax = axes[1]
-a_labels = [r["label"] for r in abl_rows]
-a_vals = [int(r["accepted_cases"]) for r in abl_rows]
-a_colors = [OI["blue"]] + [
-    OI["vermilion"] if r["label"] == "A6" else (OI["green"] if r["label"] == "A8" else "#B4C7D9")
-    for r in abl_rows[1:]
-]
-x1 = np.arange(len(a_labels))
-bars1 = ax.bar(x1, a_vals, width=0.66, color=a_colors, edgecolor="#2C3E50", linewidth=0.75, zorder=3)
-for rect, val in zip(bars1, a_vals):
-    ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.7, str(val),
-            ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#1A1A1A")
-ax.axhline(28, color=OI["blue"], linestyle="--", linewidth=1.0, zorder=2)
-ax.set_xticks(x1)
-ax.set_xticklabels(a_labels, rotation=40, ha="right", fontsize=8.6)
-ax.set_ylim(0, 33.5)
-ax.set_ylabel("Accepted Cases (of 28)", fontsize=9.2)
-ax.set_title("(b) Ablation Rule Envelopes", fontsize=9.6, fontweight="bold", pad=7)
-style_axes(ax, grid="major")
-ax.xaxis.grid(False)
+b1 = ax0.bar(x - w / 2, kem_matches, width=w, color=OI["blue"], edgecolor="#2C3E50", linewidth=0.8, label="ML-KEM-768 secret equality", zorder=3)
+b2 = ax0.bar(x + w / 2, dsa_matches, width=w, color=OI["green"], edgecolor="#2C3E50", linewidth=0.8, label="ML-DSA-65 signature verification", zorder=3)
 
-ortho_callout(
-    ax,
-    "Confirm gate off (0)",
-    xy=(6.0, 2.2),
-    xytext=(3.2, 24.0),
-    color=OI["vermilion"],
-    mode="hv",
+for rect, val in zip(b1, kem_matches):
+    ax0.text(rect.get_x() + rect.get_width() / 2.0, val + 0.8, f"{val}/{val}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#1A1A1A")
+for idx, (rect, val) in enumerate(zip(b2, dsa_matches)):
+    txt = "KEM\nonly" if val == 0 else f"{val}/{val}"
+    ax0.text(rect.get_x() + rect.get_width() / 2.0, val + 0.8, txt, ha="center", va="bottom", fontsize=8.6 if val == 0 else 8.8, fontweight="bold" if val > 0 else "normal", color="#555555" if val == 0 else "#1A1A1A")
+
+ax0.set_xticks(x)
+ax0.set_xticklabels(labels, fontsize=8.8)
+ax0.set_ylim(0, 38)
+ax0.set_ylabel("Verified Lifecycle Rounds", fontsize=9.2)
+ax0.set_title("(a) Provider Lifecycle Coverage", fontsize=9.8, fontweight="bold", pad=7)
+style_axes(ax0, grid="major")
+ax0.xaxis.grid(False)
+
+add_clean_lateral_callout(
+    ax0,
+    xy=(0 - w / 2 + 0.17, 23.5),
+    xytext=(0.70, 27.0),
+    text="7.684 ms elapsed\n(32 KEM rounds)",
+    color=OI["blue"],
+    side="right",
+    shrinkB=5.0,
     fontsize=8.6,
 )
 
-# Panel (c): Mean witness length (steps)
-ax = axes[2]
-w_vals = [float(r["mean_steps"]) for r in abl_rows]
-w_colors = [OI["blue"]] + [
-    OI["vermilion"] if r["label"] == "A6" else (OI["orange"] if r["label"] == "A8" else "#B4C7D9")
-    for r in abl_rows[1:]
-]
-bars2 = ax.bar(x1, w_vals, width=0.66, color=w_colors, edgecolor="#2C3E50", linewidth=0.75, zorder=3)
-for rect, val in zip(bars2, w_vals):
-    ax.text(rect.get_x() + rect.get_width() / 2.0, val + 0.25, f"{val:.1f}" if val > 0 else "0",
-            ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#1A1A1A")
-ax.axhline(4.857, color=OI["blue"], linestyle="--", linewidth=1.0, zorder=2)
-ax.set_xticks(x1)
-ax.set_xticklabels(a_labels, rotation=40, ha="right", fontsize=8.6)
-ax.set_ylim(0, 11.8)
-ax.set_ylabel("Mean Trace Length (Steps)", fontsize=9.2)
-ax.set_title("(c) Scripted Witness Length", fontsize=9.6, fontweight="bold", pad=7)
-style_axes(ax, grid="major")
-ax.xaxis.grid(False)
+# Panel (b): Hash-bound validator checks per lineage (total 17/17)
+b3 = ax1.bar(x, checks, width=0.54, color=OI["orange"], edgecolor="#2C3E50", linewidth=0.8, zorder=3)
+for rect, val in zip(b3, checks):
+    ax1.text(rect.get_x() + rect.get_width() / 2.0, val + 0.25, f"{val}/{val}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#1A1A1A")
 
-ortho_callout(
-    ax,
-    "2x rule (9.714)",
-    xy=(8.0, 9.71),
-    xytext=(3.9, 9.75),
-    color=OI["orange"],
-    mode="vh",
-    fontsize=8.6,
+ax1.set_xticks(x)
+ax1.set_xticklabels(["RustCrypto", "liboqs", "OpenSSL\n3.5.9"], fontsize=8.8)
+ax1.set_ylim(0, 10.6)
+ax1.set_ylabel("Validator Integrity Checks", fontsize=9.2)
+ax1.set_title("(b) Contract Digest Checks (17/17)", fontsize=9.8, fontweight="bold", pad=7)
+style_axes(ax1, grid="major")
+ax1.xaxis.grid(False)
+
+ax1.text(
+    1.0, 9.0,
+    "98 ms KEM; 100 ms DSA\n(not cross-provider rank)",
+    ha="center", va="center", fontsize=8.5, color=OI["slate"],
+    bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=OI["slate"], lw=0.75, alpha=0.95),
 )
 
-legend_handles = [
-    Line2D([0], [0], color=OI["blue"], linestyle="--", linewidth=1.1, label="Full programmed rule (28 cases; 4.857 steps)"),
+handles = [
+    Patch(facecolor=OI["blue"], edgecolor="#2C3E50", linewidth=0.8, label="ML-KEM-768 equality rounds"),
+    Patch(facecolor=OI["green"], edgecolor="#2C3E50", linewidth=0.8, label="ML-DSA-65 verify rounds"),
+    Patch(facecolor=OI["orange"], edgecolor="#2C3E50", linewidth=0.8, label="Hash-bound validator checks"),
 ]
-fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.52, 0.98), frameon=False, fontsize=8.8)
+place_top_legend(fig, handles=handles, labels=[h.get_label() for h in handles], ncol=3, frameon=False, fontsize=8.8, columnspacing=1.0)
 
 out_dir = Path(__file__).resolve().parent
 overleaf_pdf = PAPER_DIR / "overleaf_package" / "fig4.pdf"
@@ -117,9 +89,9 @@ export_figure(
     out_dir=out_dir,
     stem="fig4",
     overleaf_pdf=overleaf_pdf,
-    source_csvs=[base_csv, abl_csv],
+    source_csvs=[csv_path],
     preset="ieee_journal",
     dpi=600,
-    notes="Consolidated scripted comparator coverage, ablation envelopes, and mean witness trace length.",
+    notes="Real-provider bounded lifecycle round counts and 17/17 hash-bound contract integrity checks.",
 )
 plt.close(fig)

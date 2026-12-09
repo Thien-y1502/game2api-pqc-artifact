@@ -44,25 +44,26 @@
 ]
 
 % LAYER 1 (TOP): COMPILATION & CONCRETE PROVIDER EXECUTION
-\node[box=oiBlue, text width=3.65cm, minimum height=1.55cm] (game) at (0, 0) {
+\node[box=oiBlue, text width=3.80cm, minimum height=1.78cm] (game) at (0, 0) {
   \btitle{Typed Bounded Game}\\[3pt]
-  $\mathcal{G} = (\Sigma, Q, q_0, \delta, \mathcal{C}, \mathcal{O}, W, B)$\\
+  $\mathcal{G} = (\Sigma, Q, q_0, \delta,$\\
+  $\mathcal{C}, \mathcal{O}, W, B)$\\
   Epoch \& coupling rules
 };
 
-\node[box=oiGold, text width=3.60cm, minimum height=1.55cm, right=0.72cm of game] (comp) {
+\node[box=oiGold, text width=3.75cm, minimum height=1.78cm, right=0.68cm of game] (comp) {
   \btitle{Action Compilation}\\[3pt]
   $C_{\mathcal{A}} : Q \times S \times \Sigma \rightharpoonup \Pi^*$\\
-  Abstains on unmapped ops
+  Abstains if op is unmapped
 };
 
-\node[box=oiOrange, text width=3.65cm, minimum height=1.55cm, right=0.72cm of comp] (api) {
+\node[box=oiOrange, text width=3.75cm, minimum height=1.78cm, right=0.68cm of comp] (api) {
   \btitle{Provider Adapter API}\\[3pt]
   Stateful ops $\Delta$, resets $\rho$\\
   In-memory keys, tape $r$
 };
 
-\node[box=oiSlate, text width=3.75cm, minimum height=1.55cm, right=0.72cm of api] (obs) {
+\node[box=oiSlate, text width=3.85cm, minimum height=1.78cm, right=0.68cm of api] (obs) {
   \btitle{Sanitized Concrete Trace}\\[3pt]
   $\tau_c$ (no secret key bytes)\\
   $\mathcal{O}_{\mathrm{succ}} \uplus \mathcal{O}_{\mathrm{rej}} \uplus \mathcal{O}_{\mathrm{err}} \uplus \mathcal{O}_{\mathrm{to}}$
@@ -79,27 +80,27 @@
 \end{scope}
 
 % LAYER 2 (BOTTOM): OBSERVATION REIFICATION, REPLAY & WITNESS REDUCTION
-\coordinate (L2y) at ($(L1box.south) + (0, -2.55cm)$);
+\coordinate (L2y) at ($(L1box.south) + (0, -2.95cm)$);
 
-\node[box=oiGreen, text width=3.65cm, minimum height=1.55cm] (red) at (game.center |- L2y) {
+\node[box=oiGreen, text width=3.80cm, minimum height=1.78cm] (red) at (game.center |- L2y) {
   \btitle{Witness Reduction}\\[3pt]
   Minimizes $L(\tilde{\tau}_c)$ s.t.\ $\mathrm{Acc}=1$\\
   Preserves $\alpha_{\mathcal{A}}(\tilde{\tau}_c)=\tilde{\tau}_g$
 };
 
-\node[box=oiGreen, text width=3.60cm, minimum height=1.55cm] (replay) at (comp.center |- L2y) {
+\node[box=oiGreen, text width=3.75cm, minimum height=1.78cm] (replay) at (comp.center |- L2y) {
   \btitle{Clean-State Replay}\\[3pt]
   Fresh provider \& tape\\
   Verifies $\tau'_c$ status parity
 };
 
-\node[box=oiBlue, text width=3.65cm, minimum height=1.55cm] (wit) at (api.center |- L2y) {
+\node[box=oiBlue, text width=3.75cm, minimum height=1.78cm] (wit) at (api.center |- L2y) {
   \btitle{Paired Witness $(\tau_g, \tau_c)$}\\[3pt]
   Source pin, coupling $\mathcal{C}$,\\
   SHA-256 contract digest
 };
 
-\node[box=oiGold, text width=3.75cm, minimum height=1.55cm] (reify) at (obs.center |- L2y) {
+\node[box=oiGold, text width=3.85cm, minimum height=1.78cm] (reify) at (obs.center |- L2y) {
   \btitle{Observation Reification}\\[3pt]
   $\alpha_{\mathcal{A}} : \mathcal{T}_c \to \mathcal{T}_g \cup \{\bot\}$\\
   Rejects unmapped paths
@@ -117,11 +118,14 @@
 
 % Clean orthogonal vertical link on the right connecting Layer 1 -> Layer 2
 \coordinate (midY) at ($(L1box.south)!0.50!(L2box.north)$);
-\coordinate (dashEnd) at ($(obs.west |- midY) + (-0.25cm, 0)$);
+\coordinate (gapL) at ($(obs.south |- midY) + (-0.25cm, 0)$);
+\coordinate (gapR) at ($(obs.south |- midY) + (0.25cm, 0)$);
 \draw[oiSlate, dashed, line width=1.05pt]
-  ($(L1box.west |- midY)$) -- (dashEnd);
+  ($(L1box.west |- midY)$) -- (gapL);
+\draw[oiSlate, dashed, line width=1.05pt]
+  (gapR) -- ($(L1box.east |- midY)$);
 \node[pill, text=oiSlate, draw=oiSlate, line width=0.8pt]
-  at ($(L1box.west |- midY)!0.50!(dashEnd)$)
+  at ($(L1box.west |- midY)!0.50!(gapL)$)
   {Local Adapter Obligation Boundary: $\mathcal{R}(q,s) \land \alpha_{\mathcal{A}}(\tau_c) \neq \bot \land \mathrm{typed}(\tau_g)$};
 
 \draw[oarr, oiSlate] (obs.south) -- (reify.north);

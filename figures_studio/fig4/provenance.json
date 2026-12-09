@@ -2,31 +2,27 @@
   "stem": "fig4",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T18:35:46.255998+00:00",
+  "generated_utc": "2026-12-09T05:32:55.447152+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig4.pdf",
-      "sha256": "376225dddb62a0f0b78b99f8a1e390d1a06e498b38df762ebc1fc062ad0d93f7"
+      "sha256": "78c2f7b42e9eb74261304929d9dec345151ee081e605077c0d3f43f37dd5a203"
     },
     "svg": {
       "file": "fig4.svg",
-      "sha256": "2e4d2407ffca3d5a8847724c15b77136f824111b48c444a54a3ccf9ef0ec0f91"
+      "sha256": "29942e036cb43824cccd97e98839b3cff7e47ea185b93a48a947876727ec6391"
     },
     "png": {
       "file": "fig4.png",
-      "sha256": "f68ff975a6b230125fc17ba169f0ea474c769dfe273400df07c00738bb4aa608"
+      "sha256": "b28e92a1a65437350ccf9a9bb8d2730ee0140d99d376fcfdc13ac5e39d9a336f"
     }
   },
   "source_csvs": [
     {
-      "path": "scripted_baselines.csv",
-      "sha256": "6c4577e140bdef87929d89e382b3bd9ad97ba022c8650c66c4884bcc2cb1cc0a"
-    },
-    {
-      "path": "scripted_ablations.csv",
-      "sha256": "658247d92376518e201740607e13e6d2c8409ea32848e42cf1e85f5875a9bb49"
+      "path": "real_provider_smoke.csv",
+      "sha256": "ad5e89701af394e05a45b03e5c7aabbfd525429f77a36eaf81bcb69bfe755ca3"
     }
   ],
-  "notes": "Consolidated scripted comparator coverage, ablation envelopes, and mean witness trace length."
+  "notes": "Real-provider bounded lifecycle round counts and 17/17 hash-bound contract integrity checks."
 }

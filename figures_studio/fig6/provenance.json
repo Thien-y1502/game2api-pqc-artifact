@@ -2,27 +2,27 @@
   "stem": "fig6",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T18:34:28.573857+00:00",
+  "generated_utc": "2026-12-09T05:33:01.340601+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig6.pdf",
-      "sha256": "5efd0c0c883186e891dde741cf1cd1606d6d0bd7d36be571577a58ebf8214f85"
+      "sha256": "435e5b85240e14ca62117cd5cd4d6034c859f3c37e030dbe6577483f0116a219"
     },
     "svg": {
       "file": "fig6.svg",
-      "sha256": "87629feb2d335c9aa39d94e375a5ddd014111011d7e19b44ebcf81e9666b63d3"
+      "sha256": "d52f442f614e61360fc822d390fddeb0436cccdbe392021a115bd27d4b868f90"
     },
     "png": {
       "file": "fig6.png",
-      "sha256": "0abd9fd7cf2eb6534190ac3a9758d8067996b88a81973aca254f834f8eb926ea"
+      "sha256": "e0e63b214ec324dc61d9db8b01470b48973ffefcf562de7cbab43f080a2db028"
     }
   },
   "source_csvs": [
     {
-      "path": "real_provider_smoke.csv",
-      "sha256": "ad5e89701af394e05a45b03e5c7aabbfd525429f77a36eaf81bcb69bfe755ca3"
+      "path": "scripted_baselines.csv",
+      "sha256": "6c4577e140bdef87929d89e382b3bd9ad97ba022c8650c66c4884bcc2cb1cc0a"
     }
   ],
-  "notes": "Real-provider bounded lifecycle round counts and 17/17 hash-bound contract integrity checks."
+  "notes": "Root-cause category support mask across programmed comparator labels."
 }

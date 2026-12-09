@@ -28,7 +28,7 @@
   oarr/.style={->, line width=1.15pt, rounded corners=3pt},
   stepbox/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.2pt,
-    inner sep=5pt, align=center, text width=2.25cm, minimum height=1.22cm
+    inner sep=5pt, align=center, text width=2.25cm, minimum height=1.55cm
   },
   hdr/.style={
     font=\rmfamily\fontsize{9.8}{11.4}\selectfont\bfseries, anchor=west
@@ -72,11 +72,11 @@
 
 \coordinate (midk67) at ($(k6.center)!0.5!(k7.center)$);
 \node[draw=oiSlate, fill=oiSlateBg, line width=1.05pt, rounded corners=3.2pt,
-      inner sep=5pt, align=left, text width=5.15cm, minimum height=1.22cm]
+      inner sep=5pt, align=center, text width=5.15cm, minimum height=1.55cm]
   (inv) at (midk67 |- B2y) {
   \btitle{Hash-Bound Contract Boundary}\\
-  Contract ID: \texttt{P02-...-2026-10-30} (\texttt{68b6b56a})\\
-  Secret bytes suppressed; $17/17$ checks verified
+  SHA-256 digest; secret bytes\\
+  suppressed; $17/17$ checks verified
 };
 
 \draw[oarr, oiPurple] (d1.east) -- (d2.west);

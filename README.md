@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible IEEE manuscript artifact and Stage 5B verified figures for game2api-pqc-artifact.
+Reproducible artifact for bounded stateful correspondence testing of ML-KEM-768 and ML-DSA-65 cryptographic APIs.
 
 ## Repository Structure
 
