@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible correspondence core, blind stateful evaluation, and provider validation summaries for ML-KEM and ML-DSA
+Reproducible IEEE manuscript artifact and Stage 5B verified figures for game2api-pqc-artifact.
 
 ## Repository Structure
 

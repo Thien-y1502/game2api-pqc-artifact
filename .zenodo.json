@@ -1,15 +1,13 @@
 {
   "title": "Game2API: Auditable Trace Correspondence for Bounded Stateful Testing of Post-Quantum Cryptographic APIs: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducible correspondence core, blind stateful evaluation, and provider validation summaries for ML-KEM and ML-DSA",
+  "description": "Reproducible IEEE manuscript artifact and Stage 5B verified figures for game2api-pqc-artifact.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "post-quantum-cryptography",
-    "api-testing",
-    "ml-kem",
-    "ml-dsa"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {
